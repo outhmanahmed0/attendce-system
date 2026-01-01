@@ -16,7 +16,7 @@ export const alipay = {
             } else {
                 if (window.my && window.my.getAuthCode) {
                     window.my.getAuthCode({
-                        scopes: 'auth_user',
+                        scopes: ['auth_user'],
                         success: (res) => resolve(res),
                         fail: (err) => reject(err)
                     });
