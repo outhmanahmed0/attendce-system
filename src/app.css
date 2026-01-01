@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+/* Custom Global Styles for Mobile Experience */
+body {
+    background-color: #f8fafc;
+    /* Slate-50 */
+    font-family: 'Outfit', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    color: #1e293b;
+}
+
+@theme {
+    /* Add custom theme values here if needed, or keeping it empty if using defaults */
+}
