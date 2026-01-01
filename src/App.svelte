@@ -1,17 +1,14 @@
 <script>
   import { onMount } from "svelte";
   import { auth } from "./lib/stores/auth";
+  import { Router, Link, Route } from "svelte-routing"; // Import svelte-routing
   import Login from "./lib/components/Login.svelte";
   import Dashboard from "./lib/components/Dashboard.svelte";
   import CheckIn from "./lib/components/CheckIn.svelte";
   import History from "./lib/components/History.svelte";
   import Payment from "./lib/components/Payment.svelte";
 
-  let currentPage = "home"; // home, checkin, history, payment
-
-  function handleNavigate(event) {
-    currentPage = event.detail;
-  }
+  export let url = ""; // For SSR or testing, though likely client-side only here
 </script>
 
 <main
@@ -19,13 +16,13 @@
 >
   {#if !$auth.isAuthenticated}
     <Login />
-  {:else if currentPage === "home"}
-    <Dashboard on:navigate={handleNavigate} />
-  {:else if currentPage === "checkin"}
-    <CheckIn on:navigate={handleNavigate} />
-  {:else if currentPage === "history"}
-    <History on:navigate={handleNavigate} />
-  {:else if currentPage === "payment"}
-    <Payment on:navigate={handleNavigate} />
+  {:else}
+    <Router {url}>
+      <!-- Dashboard is likely the default home route -->
+      <Route path="/" component={Dashboard} />
+      <Route path="/checkin" component={CheckIn} />
+      <Route path="/history" component={History} />
+      <Route path="/payment" component={Payment} />
+    </Router>
   {/if}
 </main>

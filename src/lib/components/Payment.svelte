@@ -3,9 +3,7 @@
     import { auth } from "../stores/auth";
     import { api } from "../utils/api";
     import { alipay } from "../utils/alipay";
-    import { createEventDispatcher } from "svelte";
-
-    const dispatch = createEventDispatcher();
+    import { navigate } from "svelte-routing"; // Import navigate
 
     let loading = false;
     let paymentSuccess = false;
@@ -28,7 +26,7 @@
                 attendance.markPaid();
                 paymentSuccess = true;
                 setTimeout(() => {
-                    dispatch("navigate", "home");
+                    navigate("/"); // Home
                 }, 2000);
             } else {
                 alert("Payment Cancelled or Failed");
@@ -47,7 +45,7 @@
     <div class="bg-white p-6 shadow-sm z-10">
         <div class="flex items-center">
             <button
-                on:click={() => dispatch("navigate", "home")}
+                on:click={() => navigate("/")}
                 aria-label="Back"
                 class="mr-4 p-2 rounded-xl hover:bg-slate-100 text-slate-500 transition-colors"
             >

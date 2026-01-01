@@ -1,8 +1,6 @@
 <script>
     import { attendance } from "../stores/attendance";
-    import { createEventDispatcher } from "svelte";
-
-    const dispatch = createEventDispatcher();
+    import { navigate } from "svelte-routing"; // Import navigate
 
     // Reverse logs to show newest first
     $: sortedLogs = [...$attendance.logs].reverse();
@@ -28,7 +26,7 @@
     >
         <div class="flex items-center">
             <button
-                on:click={() => dispatch("navigate", "home")}
+                on:click={() => navigate("/")}
                 aria-label="Back"
                 class="mr-4 p-2 rounded-xl text-slate-500 hover:bg-slate-50 hover:text-primary-600 transition-colors"
             >

@@ -4,10 +4,7 @@
         WORK_START_TIME,
         LATE_THRESHOLD,
     } from "../stores/attendance";
-    import { createEventDispatcher } from "svelte";
-
-    // Dispatcher for navigation
-    const dispatch = createEventDispatcher();
+    import { navigate } from "svelte-routing"; // Import navigate
 
     // Check Status Helper
     $: statusColor = {
@@ -156,7 +153,7 @@
                         </div>
                     </div>
                     <button
-                        on:click={() => dispatch("navigate", "payment")}
+                        on:click={() => navigate("/payment")}
                         class="text-xs bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-lg font-bold shadow-md shadow-rose-200 active:scale-95 transition-all"
                     >
                         Pay
@@ -172,7 +169,7 @@
         <div class="grid grid-cols-2 gap-5 mb-8">
             <!-- Check In Button -->
             <button
-                on:click={() => dispatch("navigate", "checkin")}
+                on:click={() => navigate("/checkin")}
                 class="relative overflow-hidden bg-white group hover:bg-blue-50/50 rounded-3xl p-6 shadow-lg shadow-slate-100 border border-slate-100 active:scale-[0.98] transition-all flex flex-col items-center justify-center text-center h-44 disabled:opacity-60 disabled:cursor-not-allowed"
                 disabled={$attendance.status !== "NOT_CHECKED_IN"}
             >
@@ -208,7 +205,7 @@
 
             <!-- History Button -->
             <button
-                on:click={() => dispatch("navigate", "history")}
+                on:click={() => navigate("/history")}
                 class="relative overflow-hidden bg-white group hover:bg-slate-50 rounded-3xl p-6 shadow-lg shadow-slate-100 border border-slate-100 active:scale-[0.98] transition-all flex flex-col items-center justify-center text-center h-44"
             >
                 <div

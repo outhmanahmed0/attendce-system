@@ -1,7 +1,7 @@
 // Wrapper for Alipay/Hylid Bridge APIs
 // Handles both real environment and browser mock
 
-const isBrowser = typeof window !== 'undefined' && !window.my;
+const isBrowser = typeof window !== 'undefined' && (!window.my || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
 // Mock Data
 const MOCK_LOCATION = { latitude: 24.7136, longitude: 46.6753 }; // Riyadh Mock

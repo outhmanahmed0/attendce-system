@@ -6,9 +6,8 @@
         COMPANY_COORDS,
         ALLOWED_RADIUS_KM,
     } from "../utils/alipay";
-    import { createEventDispatcher, onMount } from "svelte";
-
-    const dispatch = createEventDispatcher();
+    import { navigate } from "svelte-routing"; // Import navigate
+    import { onMount } from "svelte";
 
     let step = "LOCATION"; // LOCATION, SCAN, SUCCESS, FAILURE
     let loading = false;
@@ -83,7 +82,7 @@
         loading = false;
 
         setTimeout(() => {
-            dispatch("navigate", "home");
+            navigate("/"); // Home
         }, 2000);
     }
 
@@ -110,7 +109,7 @@
         <!-- Header -->
         <div class="flex items-center mb-8">
             <button
-                on:click={() => dispatch("navigate", "home")}
+                on:click={() => navigate("/")}
                 aria-label="Back"
                 class="mr-4 p-3 rounded-xl bg-white/60 backdrop-blur-md shadow-sm border border-white/50 text-slate-600 hover:bg-white hover:text-primary-600 transition-all active:scale-95"
             >
